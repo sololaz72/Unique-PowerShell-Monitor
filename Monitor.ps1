@@ -77,13 +77,13 @@ $statusBanner.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117")
 $statusBanner.Font = New-Object System.Drawing.Font("Consolas", 10.5, [System.Drawing.FontStyle]::Bold)
 $statusBanner.TextAlign = [System.Drawing.ContentAlignment]::MiddleCenter
 
-$tabBarPanel = New-Object System.Windows.Forms.Panel
+$cmdBarPanel = New-Object System.Windows.Forms.Panel; $cmdBarPanel.Dock = [System.Windows.Forms.DockStyle]::Top; $cmdBarPanel.Height = 38; $cmdBarPanel.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#161B22"); $cmdBarSep = New-Object System.Windows.Forms.Panel; $cmdBarSep.Dock = [System.Windows.Forms.DockStyle]::Bottom; $cmdBarSep.Height = 1; $cmdBarSep.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#30363D"); $cmdBarPanel.Controls.Add($cmdBarSep); $tabBarPanel = New-Object System.Windows.Forms.Panel
 $tabBarPanel.Dock = [System.Windows.Forms.DockStyle]::Top
-$tabBarPanel.Height = 42
+$tabBarPanel.Height = 40
 $tabBarPanel.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#161B22")
 
 $tabsFlow = New-Object System.Windows.Forms.FlowLayoutPanel
-$tabsFlow.Dock = [System.Windows.Forms.DockStyle]::Left
+$tabsFlow.Dock = [System.Windows.Forms.DockStyle]::Fill; $tabsFlow.AutoScroll = $true
 $tabsFlow.AutoSize = $true; $tabsFlow.WrapContents = $false
 $tabsFlow.Padding = New-Object System.Windows.Forms.Padding(16, 6, 0, 6)
 
@@ -105,9 +105,9 @@ $btnNewTab = New-ActionButton "+"; $btnNewTab.Text = "+"; $btnNewTab.AutoSize = 
 $tabsFlow.Controls.Add($btnNewTab)
 
 $rightBtnPanel = New-Object System.Windows.Forms.FlowLayoutPanel
-$rightBtnPanel.Dock = [System.Windows.Forms.DockStyle]::Right
+$rightBtnPanel.Dock = [System.Windows.Forms.DockStyle]::Fill; $rightBtnPanel.AutoSize = $false
 $rightBtnPanel.AutoSize = $true; $rightBtnPanel.WrapContents = $false
-$rightBtnPanel.Padding = New-Object System.Windows.Forms.Padding(0, 6, 16, 6)
+$rightBtnPanel.Padding = New-Object System.Windows.Forms.Padding(16, 5, 16, 5)
 
 $btnFontMinus = New-ActionButton " A- "
 $btnFontInfo  = New-ActionButton " $($script:FontSize)pt "
@@ -138,11 +138,11 @@ $global:CrtDict = @{
 }
 function T([string]$Key) { if ($global:CrtDict.ContainsKey($Key)) { return $global:CrtDict[$Key][$global:CrtLang] }; return $Key }
 $btnRestoreLast = New-ActionButton $(if ($global:CrtLang -eq "EN") { "Restore..." } else { "Vissza..." }); $btnRestoreLast.Margin = New-Object System.Windows.Forms.Padding(6, 0, 0, 0)
-$btnBrowseSessions = New-ActionButton $(if ($global:CrtLang -eq "EN") { "Sessions..." } else { "Mentések..." }); $btnLang = New-ActionButton " $global:CrtLang "; $btnLang.Text = " $global:CrtLang "; $btnLang.Margin = New-Object System.Windows.Forms.Padding(6, 0, 0, 0); $script:ApplyUiLanguage = { $btnLang.Text = " $global:CrtLang "; $btnRestoreLast.Text = if ($global:CrtLang -eq "EN") { " Restore... " } else { " Vissza... " }; $btnBrowseSessions.Text = if ($global:CrtLang -eq "EN") { " Sessions... " } else { " Mentések... " }; $form.Text = if ($global:CrtLang -eq "EN") { "[ACTIVE / WATCHING] Monitor" } else { "[AKTÍV / FIGYELÉS ALATT] Monitor" }; Update-StatusBanner }; $btnLang.Add_Click({ $global:CrtLang = if ($global:CrtLang -eq "EN") { "HU" } else { "EN" }; Save-CrtLang; & $script:ApplyUiLanguage })
+$btnBrowseSessions = New-ActionButton $(if ($global:CrtLang -eq "EN") { "Sessions..." } else { "Mentések..." }); $btnLang = New-ActionButton " $global:CrtLang "; $btnLang.Text = " $global:CrtLang "; $btnLang.Margin = New-Object System.Windows.Forms.Padding(6, 0, 0, 0); $script:ApplyUiLanguage = { $btnLang.Text = " $global:CrtLang "; $btnRestoreLast.Text = if ($global:CrtLang -eq "EN") { " Restore... " } else { " Vissza... " }; $btnBrowseSessions.Text = if ($global:CrtLang -eq "EN") { " Sessions... " } else { " Mentések... " }; $form.Text = if ($global:CrtLang -eq "EN") { "[ACTIVE / WATCHING] Monitor" } else { "[AKTÍV / FIGYELÉS ALATT] Monitor" }; Update-StatusBanner }; $btnLang.Add_Click({ $global:CrtLang = if ($global:CrtLang -eq "EN") { "HU" } else { "EN" }; Save-CrtLang; & $script:ApplyUiLanguage; if ($script:LayoutCmdBar) { & $script:LayoutCmdBar } })
 
 foreach ($gb in @($btnScrollNav, $btnSys, $btnLogs, $btnCalc, $btnFontMinus, $btnRestoreLast)) { $gb.Margin = New-Object System.Windows.Forms.Padding(6, 0, 0, 0) }; $rightBtnPanel.AutoSize = $true; $rightBtnPanel.AutoSizeMode = "GrowAndShrink"; $rightBtnPanel.Controls.AddRange(@($btnMc, $btnWin, $btnScrollNav, $btnClip, $btnBm, $btnSnip, $btnSched, $btnJobs, $btnWatch, $btnAlias, $btnEnv, $btnSys, $btnProc, $btnNET, $btnLogs, $btnHelp, $btnCalc, $btnFontMinus, $btnFontInfo, $btnFontPlus, $btnRestoreLast, $btnBrowseSessions, $btnLang))
 $tabBarPanel.Controls.Add($tabsFlow)
-$tabBarPanel.Controls.Add($rightBtnPanel)
+$cmdBarPanel.Controls.Add($rightBtnPanel)
 
 $workspaceHost = New-Object System.Windows.Forms.Panel
 $workspaceHost.Dock = [System.Windows.Forms.DockStyle]::Fill
@@ -150,8 +150,32 @@ $workspaceHost.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117")
 $workspaceHost.Padding = New-Object System.Windows.Forms.Padding(22, 16, 22, 42)
 
 $form.Controls.Add($workspaceHost)
-$form.Controls.Add($tabBarPanel)
+$form.Controls.Add($tabBarPanel); $form.Controls.Add($cmdBarPanel)
 $form.Controls.Add($statusBanner)
+$script:LayoutCmdBar = {
+    try {
+        $availW = $cmdBarPanel.ClientSize.Width - 32
+        $btns = @($rightBtnPanel.Controls)
+        if ($availW -gt 400 -and $btns.Count -gt 1) {
+            foreach ($b in $btns) { $b.AutoSize = $true; $b.Margin = New-Object System.Windows.Forms.Padding(0) }
+            $rightBtnPanel.PerformLayout()
+            $sumW = 0; foreach ($b in $btns) { $sumW += $b.Width }
+            $freeW = $availW - $sumW
+            if ($freeW -gt 0) {
+                $gap = [Math]::Floor($freeW / ($btns.Count - 1))
+                $rem = $freeW % ($btns.Count - 1)
+                for ($i = 0; $i -lt $btns.Count; $i++) {
+                    $rPad = if ($i -eq ($btns.Count - 1)) { 0 } elseif ($i -lt $rem) { $gap + 1 } else { $gap }
+                    $btns[$i].Margin = New-Object System.Windows.Forms.Padding(0, 0, $rPad, 0)
+                }
+            } else {
+                foreach ($b in $btns) { $b.Margin = New-Object System.Windows.Forms.Padding(0, 0, 2, 0) }
+            }
+        }
+    } catch {}
+}
+$cmdBarPanel.Add_Resize($script:LayoutCmdBar)
+$form.Add_Shown($script:LayoutCmdBar)
 function Get-ShortDirTitle([string]$PathStr) {
     $trimmed = $PathStr.TrimEnd("\")
     $leaf = Split-Path $trimmed -Leaf

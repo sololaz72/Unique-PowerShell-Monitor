@@ -1,4 +1,4 @@
-﻿# Unique PowerShell Monitor (`v54`)
+﻿# Unique PowerShell Monitor (`v55`)
 
 A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed PowerShell terminal workspace and utility ecosystem** for Windows — featuring a **live `EN / HU` bilingual UI toggle** (`lang.json`), relative portability (`$ScriptDir`), and 16 integrated CRT modules.
 
@@ -6,7 +6,7 @@ A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed Power
 
 ---
 
-## Key Features (`v54` — Public Release Ready)
+## Key Features (`v55` — Public Release Ready)
 
 * **Live Bilingual Interface (`EN` / `HU`):** Defaults to English (`EN`) for international users, with a 1-click toolbar toggle (`EN` / `HU`) and CLI command (`lang`, `lang en`, `lang hu`) persisted in `lang.json`.
 * **100% Portable & Relative Paths (`$ScriptDir`):** All data stores (`Logs\`, `inbox\`, `aliases.json`, `bookmarks.json`, `clipboard.json`, `snippets.json`, `lang.json`) resolve relative to `$ScriptDir` with zero hardcoded paths.
