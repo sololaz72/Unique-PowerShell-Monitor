@@ -181,8 +181,8 @@ $script:LayoutCmdBar = {
         if ($cnt -lt 2) { return }
         $rightBtnPanel.SuspendLayout()
         $rightBtnPanel.Controls.Clear()
-        $compactBtns = @($btnFontMinus, $btnFontInfo, $btnFontPlus, $btnFontBold, $btnLang) | Where-Object { $ordered.Contains($_) }; $compW = 48; $compTotal = $compactBtns.Count * $compW; $stdCnt = $cnt - $compactBtns.Count; $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps - $compTotal) / $stdCnt))
-        $remW = ($availW - $totalGaps - $compTotal) - ($btnW * $stdCnt); $stdIdx = 0
+        $compactBtns = @($btnFontMinus, $btnFontInfo, $btnFontPlus, $btnFontBold, $btnLang) | Where-Object { $ordered.Contains($_) }; $sessBtns = @($btnRestoreLast, $btnBrowseSessions) | Where-Object { $ordered.Contains($_) }; $compW = 48; $sessW = 86; $fixedTotal = ($compactBtns.Count * $compW) + ($sessBtns.Count * $sessW); $stdCnt = $cnt - $compactBtns.Count - $sessBtns.Count; $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps - $fixedTotal) / $stdCnt))
+        $remW = ($availW - $totalGaps - $fixedTotal) - ($btnW * $stdCnt); $stdIdx = 0
         for ($i = 0; $i -lt $cnt; $i++) {
             $b = $ordered[$i]
             if (-not $b.Tag -or [string]$b.Tag -notmatch 'CRTFLAG') {
@@ -205,7 +205,7 @@ $script:LayoutCmdBar = {
                 })
             }
             $b.AutoSize = $false
-            $wThis = if ($compactBtns -contains $b) { $compW } else { $w = $btnW + $(if ($stdIdx -lt $remW) { 1 } else { 0 }); $stdIdx++; $w }
+            $wThis = if ($compactBtns -contains $b) { $compW } elseif ($sessBtns -contains $b) { $sessW } else { $w = $btnW + $(if ($stdIdx -lt $remW) { 1 } else { 0 }); $stdIdx++; $w }
             $b.Size = New-Object System.Drawing.Size($wThis, 26)
             $b.Text = $b.Text.Trim(); $b.Padding = New-Object System.Windows.Forms.Padding(0); $b.TextAlign = "MiddleCenter"
             $b.Margin = New-Object System.Windows.Forms.Padding(0, 0, $gapAfter[$i], 0)
