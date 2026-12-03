@@ -161,7 +161,7 @@ $script:LayoutCmdBar = {
             @($btnClip, $btnBm, $btnMc, $btnWatch, $btnLogs, $btnSnip),
             @($btnSched, $btnJobs, $btnAlias, $btnEnv),
             @($btnWin, $btnProc, $btnNet, $btnSys),
-            @($btnHelp, $btnScrollNav), @($btnCalc, $btnHash, $btnPass, $btnData, $btnDiff, $btnRegex, $btnReport),
+            @($btnHelp, $btnScrollNav), @($btnHash, $btnPass), @($btnData, $btnDiff, $btnRegex, $btnReport), @($btnCalc),
             @($btnRestoreLast, $btnBrowseSessions), @($btnLang)
         )
         $ordered = New-Object System.Collections.ArrayList
