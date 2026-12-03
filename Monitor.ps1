@@ -112,7 +112,7 @@ $rightBtnPanel.Padding = New-Object System.Windows.Forms.Padding(16, 5, 16, 5)
 $btnFontMinus = New-ActionButton " A- "
 $btnFontInfo  = New-ActionButton " $($script:FontSize)pt "
 $btnFontPlus  = New-ActionButton " A+ "
-$btnFontBold  = New-ActionButton $(if ($script:FontBold) { " Félkövér: BE " } else { " Félkövér: KI " })
+$btnFontBold  = New-ActionButton $(if ($script:FontBold) { " Bold: ON " } else { " Bold: OFF " })
 $btnClip = New-ActionButton " CLIP "; $btnClip.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR CLIPBOARD CRT ELINDULT" -HexColor "#D98A00"; Show-CrtClipboard -OwnerSession $script:CurrentSession } }); $btnBm = New-ActionButton " BM "; $btnBm.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR BOOKMARKS CRT ELINDULT" -HexColor "#D98A00"; Show-CrtBookmarks -OwnerSession $script:CurrentSession } }); $btnNet = New-ActionButton " NET "; $btnNet.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR NET CRT ELINDULT" -HexColor "#D98A00"; Show-CrtNetMonitor -OwnerSession $script:CurrentSession } }); $btnSnip = New-ActionButton " SNIP "; $btnSnip.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR SNIPPETS CRT ELINDULT" -HexColor "#D98A00"; Show-CrtSnippets -OwnerSession $script:CurrentSession } }); $btnLogs = New-ActionButton " LOGS "; $btnLogs.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR LOGS CRT ELINDULT" -HexColor "#D98A00"; Show-CrtLogs -OwnerSession $script:CurrentSession } }); $btnSched = New-ActionButton " SCHED "; $btnSched.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR SCHEDULER CRT ELINDULT" -HexColor "#D98A00"; Show-CrtScheduler -OwnerSession $script:CurrentSession } }); $btnJobs = New-ActionButton " JOBS "; $btnJobs.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR JOBS CRT ELINDULT" -HexColor "#D98A00"; Show-CrtJobs -OwnerSession $script:CurrentSession } }); $btnWatch = New-ActionButton " WATCH "; $btnWatch.Add_Click({ if ($script:CurrentSession) { $wInit = if (-not $global:CrtWatchDir) { $script:CurrentSession.CurrentDir } else { "" }; $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR WATCHER CRT ELINDULT" -HexColor "#D98A00"; Show-CrtWatcher -InitDir $wInit -OwnerSession $script:CurrentSession } }); $btnWin = New-ActionButton " WIN "; $btnWin.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR WINDOWS GUI CRT ELINDULT" -HexColor "#D98A00"; Show-CrtWindowsGui -OwnerSession $script:CurrentSession } }); $btnCalc = New-ActionButton " CALC "; $btnCalc.Add_Click({ if ($script:CurrentSession) { if (-not (Get-SessionCalcForm -TargetSess $script:CurrentSession)) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsS = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsS] MONITOR SCIENTIFIC CALC ELINDULT" -HexColor "#D98A00" }; Show-CrtEngineerCalc -OwnerSession $script:CurrentSession } }); $btnMc = New-ActionButton " MC "; $btnMc.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsS = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsS] MONITOR COMMANDER CRT ELINDULT" -HexColor "#D98A00"; Show-CrtCommander -StartDir $script:CurrentSession.CurrentDir -OwnerSession $script:CurrentSession } }); $btnProc = New-ActionButton " PROC "; $btnProc.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsS = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsS] MONITOR PROCESS CRT ELINDULT" -HexColor "#D98A00"; Show-CrtProcessManager -OwnerSession $script:CurrentSession } }); $btnAlias = New-ActionButton " ALIAS "; $btnAlias.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR ALIAS CRT ELINDULT" -HexColor "#D98A00"; Show-CrtAliases -OwnerSession $script:CurrentSession } }); $btnEnv = New-ActionButton " ENV "; $btnEnv.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsStart = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsStart] MONITOR ENV & REG CRT ELINDULT" -HexColor "#D98A00"; Show-CrtEnvReg -OwnerSession $script:CurrentSession } }); $btnSys = New-ActionButton " SYS "; $btnSys.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsS = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsS] MONITOR SYSTEM CRT ELINDULT" -HexColor "#D98A00"; Show-CrtSystemMonitor -OwnerSession $script:CurrentSession } }); $btnHelp = New-ActionButton " HELP "; $btnHelp.Add_Click({ if ($script:CurrentSession) { $script:CurrentSession.Box.AppendText([Environment]::NewLine); $tsS = (Get-Date).ToString("yyyy-MM-dd HH:mm:ss"); Write-SessionLog -Session $script:CurrentSession -Text " [$tsS] MONITOR HELP CRT ELINDULT" -HexColor "#D98A00"; Show-CrtHelp -OwnerSession $script:CurrentSession } }); $btnScrollNav = New-ActionButton " SCROLL "
 $global:CrtLangFile = Join-Path $ScriptDir "lang.json"
 $global:CrtLang = "EN"
@@ -155,23 +155,44 @@ $form.Controls.Add($statusBanner)
 $script:LayoutCmdBar = {
     try {
         $availW = $cmdBarPanel.ClientSize.Width - 32
-        $btns = @($rightBtnPanel.Controls)
-        if ($availW -gt 400 -and $btns.Count -gt 1) {
-            foreach ($b in $btns) { $b.AutoSize = $true; $b.Margin = New-Object System.Windows.Forms.Padding(0) }
-            $rightBtnPanel.PerformLayout()
-            $sumW = 0; foreach ($b in $btns) { $sumW += $b.Width }
-            $freeW = $availW - $sumW
-            if ($freeW -gt 0) {
-                $gap = [Math]::Floor($freeW / ($btns.Count - 1))
-                $rem = $freeW % ($btns.Count - 1)
-                for ($i = 0; $i -lt $btns.Count; $i++) {
-                    $rPad = if ($i -eq ($btns.Count - 1)) { 0 } elseif ($i -lt $rem) { $gap + 1 } else { $gap }
-                    $btns[$i].Margin = New-Object System.Windows.Forms.Padding(0, 0, $rPad, 0)
-                }
-            } else {
-                foreach ($b in $btns) { $b.Margin = New-Object System.Windows.Forms.Padding(0, 0, 2, 0) }
+        if ($availW -lt 500) { return }
+        $groups = @(
+            @($btnFontMinus, $btnFontInfo, $btnFontPlus, $btnFontBold),
+            @($btnClip, $btnBm, $btnMc, $btnWatch, $btnLogs, $btnSnip),
+            @($btnSched, $btnJobs, $btnAlias, $btnEnv),
+            @($btnWin, $btnProc, $btnNet, $btnSys, $btnCalc),
+            @($btnHelp, $btnScrollNav),
+            @($btnRestoreLast, $btnBrowseSessions, $btnLang)
+        )
+        $ordered = New-Object System.Collections.ArrayList
+        $gapAfter = @{}
+        $totalGaps = 0
+        for ($g = 0; $g -lt $groups.Count; $g++) {
+            $grp = @($groups[$g] | Where-Object { $_ -ne $null -and $rightBtnPanel.Controls.Contains($_) })
+            for ($i = 0; $i -lt $grp.Count; $i++) {
+                $idx = $ordered.Add($grp[$i])
+                $isLastOverall = ($g -eq ($groups.Count - 1) -and $i -eq ($grp.Count - 1))
+                $gp = if ($isLastOverall) { 0 } elseif ($i -eq ($grp.Count - 1)) { 14 } else { 3 }
+                $gapAfter[$idx] = $gp
+                $totalGaps += $gp
             }
         }
+        $cnt = $ordered.Count
+        if ($cnt -lt 2) { return }
+        $rightBtnPanel.SuspendLayout()
+        $rightBtnPanel.Controls.Clear()
+        $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps) / $cnt))
+        $remW = ($availW - $totalGaps) - ($btnW * $cnt)
+        for ($i = 0; $i -lt $cnt; $i++) {
+            $b = $ordered[$i]
+            $b.AutoSize = $false
+            $wThis = $btnW + $(if ($i -lt $remW) { 1 } else { 0 })
+            $b.Size = New-Object System.Drawing.Size($wThis, 26)
+            $b.TextAlign = "MiddleCenter"
+            $b.Margin = New-Object System.Windows.Forms.Padding(0, 0, $gapAfter[$i], 0)
+            $rightBtnPanel.Controls.Add($b)
+        }
+        $rightBtnPanel.ResumeLayout()
     } catch {}
 }
 $cmdBarPanel.Add_Resize($script:LayoutCmdBar)
@@ -218,7 +239,7 @@ function Apply-FontToAllSessions {
     $curW = [int]([Math]::Round($script:FontSize * 0.78))
     $curH = [int]([Math]::Round($script:FontSize * 1.55))
     $btnFontInfo.Text = " $($script:FontSize)pt "
-    $btnFontBold.Text = if ($script:FontBold) { " Félkövér: BE " } else { " Félkövér: KI " }
+    $btnFontBold.Text = if ($script:FontBold) { " Bold: ON " } else { " Bold: OFF " }
     foreach ($s in $script:Sessions) {
         $s.Box.Font = $font
         $s.Cursor.Size = New-Object System.Drawing.Size($curW, $curH)
