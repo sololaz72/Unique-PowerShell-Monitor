@@ -1,12 +1,12 @@
-﻿# Unique PowerShell Monitor (`v50`)
+﻿# Unique PowerShell Monitor (`v51`)
 
-A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed PowerShell terminal workspace and utility ecosystem** for Windows — featuring a **live `EN / HU` bilingual UI toggle** (`lang.json`), relative portability (`$ScriptDir`), and 12 integrated CRT modules.
+A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed PowerShell terminal workspace and utility ecosystem** for Windows — featuring a **live `EN / HU` bilingual UI toggle** (`lang.json`), relative portability (`$ScriptDir`), and 13 integrated CRT modules.
 
 *(Magyar leírás lentebb / Hungarian overview below)*
 
 ---
 
-## Key Features (`v50` — Public Release Ready)
+## Key Features (`v51` — Public Release Ready)
 
 * **Live Bilingual Interface (`EN` / `HU`):** Defaults to English (`EN`) for international users, with a 1-click toolbar toggle (`EN` / `HU`) and CLI command (`lang`, `lang en`, `lang hu`) persisted in `lang.json`.
 * **100% Portable & Relative Paths (`$ScriptDir`):** All data stores (`Logs\`, `inbox\`, `aliases.json`, `bookmarks.json`, `clipboard.json`, `snippets.json`, `lang.json`) resolve relative to `$ScriptDir` with zero hardcoded paths.
@@ -25,6 +25,7 @@ A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed Power
 | :--- | :--- | :--- | :--- |
 | **Monitor Help CRT** | `help`, `sugo`, `?` | `F1` / `HELP` | Interactive, searchable command & shortcut guide with instant launch |
 | **Command Palette** | `history`, `hist` | `Ctrl + R` | Command palette and per-tab command history |
+| **Monitor Jobs CRT** | `jobs`, `bg <cmd>` | `Ctrl + J` / `JOBS` | Background task runner, live status tracker & output reader |
 | **Monitor Windows GUI** | `win`, `gui` | `Ctrl + G` / `WIN` | 3-mode (`Tab` switch) Windows control panel: Open Windows, Windows Services, System Applets |
 | **Monitor Watcher CRT** | `watch [path]` | `Ctrl + W` / `WATCH` | Real-time `FileSystemWatcher` background daemon with live event log |
 | **Monitor Logs CRT** | `logs`, `logview` | `Ctrl + L` / `LOGS` | Session log & event searcher with `F2 + Sablonba` snippet export |
@@ -53,4 +54,4 @@ A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed Power
 
 ## Magyar összefoglaló (`HU`)
 
-Egyedi, borostyánsárga (`#D98A00`) és mély éjsötét (`#0D1117`) **CRT stílusú, többfüles PowerShell terminál-munkakörnyezet és segédprogram-ökoszisztéma** Windows rendszerre, **élő kétnyelvű (`EN / HU`) felülettel**, 100%-ban relatív (`$ScriptDir`) hordozhatósággal és 12 beépített CRT modullal (`WIN`, `MC`, `CLIP`, `BM`, `SNIP`, `WATCH`, `SYS`, `PROC`, `NET`, `LOGS`, `HELP`, `CALC`). A felső sáv jobb szélén található **`EN` / `HU`** gombbal vagy a **`lang`** paranccsal bármikor azonnal váltható a kezelőfelület nyelve.
+Egyedi, borostyánsárga (`#D98A00`) és mély éjsötét (`#0D1117`) **CRT stílusú, többfüles PowerShell terminál-munkakörnyezet és segédprogram-ökoszisztéma** Windows rendszerre, **élő kétnyelvű (`EN / HU`) felülettel**, 100%-ban relatív (`$ScriptDir`) hordozhatósággal és 13 beépített CRT modullal (`WIN`, `MC`, `CLIP`, `BM`, `SNIP`, `WATCH`, `SYS`, `PROC`, `NET`, `LOGS`, `HELP`, `CALC`). A felső sáv jobb szélén található **`EN` / `HU`** gombbal vagy a **`lang`** paranccsal bármikor azonnal váltható a kezelőfelület nyelve.
