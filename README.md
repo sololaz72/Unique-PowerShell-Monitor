@@ -41,12 +41,13 @@ A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed Power
 
 ---
 
-## Quick Start
+## Installation & Quick Start (No Terminal Knowledge Needed)
 
-```powershell
-# Run directly from the repository folder:
-powershell -ExecutionPolicy Bypass -File .\Launcher.ps1
-```
+1. **Download:** Click the green **<> Code** button above and select **Download ZIP**, then extract the archive to any folder (e.g. C:\Scripts or Documents\Monitor).
+2. **Install Desktop Shortcut (Optional):** Double-click **Install_Monitor.bat** to create a Desktop and Start Menu shortcut with the amber CRT icon.
+3. **Launch App:** Double-click **Start_Monitor.bat** (or the new Desktop icon) to launch **Unique PowerShell Monitor** directly as a standalone Windows app.
+
+*(Magyar telepítés: Csomagold ki a letöltött ZIP-et, kattints duplán az **Install_Monitor.bat** fájlra az asztali ikon létrehozásához, majd indítsd a programot a **Start_Monitor.bat** fájllal vagy az asztali ikonnal!)*
 
 ---
 
