@@ -2572,15 +2572,15 @@ function Enable-CrtChrome {
     $syncSb = {
         if (-not $TargetForm -or $TargetForm.IsDisposed -or -not $ScrollCtrl -or $ScrollCtrl.IsDisposed) { return }; $amb = if (([System.Windows.Forms.Form]::ActiveForm -ne $TargetForm) -or ($GetDimmed -and (& $GetDimmed))) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") }
         $sbThumb.BackColor = $amb
-        $topOff = if ($ScrollCtrl.Name -eq "ProcList") { 22 } else { 0 }; $realTop = if ($ScrollCtrl.Parent -and $ScrollCtrl.Parent -ne $TargetForm) { $ScrollCtrl.Parent.Top } else { $ScrollCtrl.Top }; $sbTrack.Location = New-Object System.Drawing.Point(($TargetForm.Width - 26), $realTop); $sbTrack.Height = $ScrollCtrl.Height; $sbTrack.Invalidate()
+        $topOff = if ($ScrollCtrl.Name -eq "ProcList") { 22 } else { 0 }; $realTop = if ($ScrollCtrl.Parent -and $ScrollCtrl.Parent -ne $TargetForm) { $ScrollCtrl.Parent.Top } else { $ScrollCtrl.Top }; $newLoc = New-Object System.Drawing.Point(($TargetForm.Width - 26), $realTop); if ($sbTrack.Location -ne $newLoc -or $sbTrack.Height -ne $ScrollCtrl.Height) { $sbTrack.Location = $newLoc; $sbTrack.Height = $ScrollCtrl.Height; $sbTrack.Invalidate() }
         $tot = 1; $vis = 1; $top = 0
         if ($ScrollCtrl -is [System.Windows.Forms.ListBox]) {
             $tot = [Math]::Max(1, $ScrollCtrl.Items.Count); $vis = [Math]::Max(1, [int]($ScrollCtrl.Height / [Math]::Max(12, $ScrollCtrl.ItemHeight))); $top = $ScrollCtrl.TopIndex
-        } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { $tot = [Math]::Max(1, ([Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00BA, 0, 0)).ToInt32()); $vis = [Math]::Max(1, [int]($ScrollCtrl.Height / [Math]::Max(12, $ScrollCtrl.Font.Height))); $top = ([Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00CE, 0, 0)).ToInt32() }
-        if ($tot -le $vis) { $sbThumb.Top = 2; $sbThumb.Height = [Math]::Max(16, $sbTrack.Height - 4) }
+        } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { $tot = [Math]::Max(1, $ScrollCtrl.GetLineFromCharIndex($ScrollCtrl.TextLength) + 1); $vis = [Math]::Max(1, [int]($ScrollCtrl.Height / [Math]::Max(12, $ScrollCtrl.Font.Height))); $top = [Math]::Max(0, $ScrollCtrl.GetLineFromCharIndex($ScrollCtrl.GetCharIndexFromPosition((New-Object System.Drawing.Point(2, 2))))) }
+        if ($tot -le $vis) { $nh = [Math]::Max(16, $sbTrack.Height - 4); if ($sbThumb.Top -ne 2 -or $sbThumb.Height -ne $nh) { $sbThumb.Top = 2; $sbThumb.Height = $nh } }
         else {
             $th = [Math]::Max(22, [int](($vis / $tot) * ($sbTrack.Height - 4))); $maxT = [Math]::Max(1, $sbTrack.Height - 4 - $th); $maxIdx = [Math]::Max(1, $tot - $vis)
-            $sbThumb.Height = $th; $sbThumb.Top = 2 + [int]([Math]::Min(1.0, ($top / $maxIdx)) * $maxT)
+            $nt = 2 + [int]([Math]::Min(1.0, ($top / $maxIdx)) * $maxT); if ($sbThumb.Height -ne $th -or $sbThumb.Top -ne $nt) { $sbThumb.Height = $th; $sbThumb.Top = $nt }
         }
     }.GetNewClosure()
     $scrollStep = {
