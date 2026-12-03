@@ -2335,22 +2335,18 @@ function Get-CrtWorldClocks {
     return $res
 }
 function Draw-CrtRetroClockFace {
-    param([System.Drawing.Graphics]$g, [System.Drawing.Rectangle]$rc, [int]$Mode, $Item, [bool]$Dimmed)
+    param([System.Drawing.Graphics]$g, [System.Drawing.Rectangle]$rc, [int]$Mode, $Item, [bool]$Dimmed, [bool]$PureMode = $false)
     $g.SmoothingMode = "AntiAlias"
     $amb = if ($Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") }
     $hi = if ($Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#A0AAB4") } else { [System.Drawing.ColorTranslator]::FromHtml("#FFBF00") }
     $offCol = [System.Drawing.ColorTranslator]::FromHtml("#261904")
     $bAmb = New-Object System.Drawing.SolidBrush($amb); $bHi = New-Object System.Drawing.SolidBrush($hi); $bOff = New-Object System.Drawing.SolidBrush($offCol)
     $pAmb = New-Object System.Drawing.Pen($amb, 2); $pHi = New-Object System.Drawing.Pen($hi, 3); $pThin = New-Object System.Drawing.Pen($amb, 1)
-    $g.DrawRectangle($pThin, $rc.X, $rc.Y, ($rc.Width - 1), ($rc.Height - 1))
-    $fTop = New-Object System.Drawing.Font("Consolas", 11, [System.Drawing.FontStyle]::Bold)
-    $fSub = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold)
-    $g.DrawString("$($Item.City.ToUpper())   |   $($Item.Offset)   |   $($Item.DayNight)", $fTop, $bHi, ($rc.X + 16), ($rc.Y + 12))
-    $g.DrawString("$($Item.Date)", $fSub, $bAmb, ($rc.X + 16), ($rc.Bottom - 26))
+    if (-not $PureMode) { $g.DrawRectangle($pThin, $rc.X, $rc.Y, ($rc.Width - 1), ($rc.Height - 1)); $fTop = New-Object System.Drawing.Font("Consolas", 11, [System.Drawing.FontStyle]::Bold); $fSub = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $g.DrawString("$($Item.City.ToUpper())   |   $($Item.Offset)   |   $($Item.DayNight)", $fTop, $bHi, ($rc.X + 16), ($rc.Y + 12)); $g.DrawString("$($Item.Date)", $fSub, $bAmb, ($rc.X + 16), ($rc.Bottom - 26)); $fTop.Dispose(); $fSub.Dispose() }
     $parts = $Item.Time -split ':'; $hh = [int]$parts[0]; $mm = [int]$parts[1]; $ss = [int]$parts[2]
-    $cx = $rc.X + [int]($rc.Width / 2); $cy = $rc.Y + [int]($rc.Height / 2) + 4
+    $cx = $rc.X + [int]($rc.Width / 2); $cy = $rc.Y + [int]($rc.Height / 2) + $(if ($PureMode) { 0 } else { 4 })
     if ($Mode -eq 0) {
-        $rad = [Math]::Max(60, [int]([Math]::Min($rc.Width, $rc.Height) * 0.37))
+        $rad = [Math]::Max(60, [int]([Math]::Min($rc.Width, $rc.Height) * $(if ($PureMode) { 0.48 } else { 0.37 })))
         $g.DrawEllipse($pAmb, ($cx - $rad), ($cy - $rad), ($rad * 2), ($rad * 2))
         $g.DrawEllipse($pThin, ($cx - $rad + 6), ($cy - $rad + 6), (($rad - 6) * 2), (($rad - 6) * 2))
         for ($t = 0; $t -lt 60; $t++) {
@@ -2367,7 +2363,7 @@ function Draw-CrtRetroClockFace {
         $g.FillEllipse($bHi, ($cx - 6), ($cy - 6), 12, 12); $pHr.Dispose(); $pMn.Dispose(); $pSc.Dispose()
     } elseif ($Mode -eq 1) {
         $segMap = @{ '0'=0x3F;'1'=0x06;'2'=0x5B;'3'=0x4F;'4'=0x66;'5'=0x6D;'6'=0x7D;'7'=0x07;'8'=0x7F;'9'=0x6F }
-        $txt = $Item.Time; $dw = [Math]::Max(34, [int](($rc.Width - 110) / 8)); $dh = [Math]::Min([int]($rc.Height * 0.52), [int]($dw * 1.8)); $th = [Math]::Max(5, [int]($dw * 0.16))
+        $txt = $Item.Time; $dw = [Math]::Max(34, [int](($rc.Width - 110) / 8)); $dh = if ($PureMode) { [int]($rc.Height * 0.82) } else { [Math]::Min([int]($rc.Height * 0.52), [int]($dw * 1.8)) }; $th = [Math]::Max(5, [int]($dw * 0.16))
         $sx0 = $cx - [int](($dw * 8 + 14) / 2); $sy0 = $cy - [int]($dh / 2)
         for ($i = 0; $i -lt 8; $i++) {
             $ch = $txt[$i]; $bx = $sx0 + $i * ($dw + 2)
@@ -2388,20 +2384,20 @@ function Draw-CrtRetroClockFace {
             for ($r = 0; $r -lt 7; $r++) { for ($col = 0; $col -lt 5; $col++) { $on = ($gly[$r][$col] -eq '1'); $g.FillEllipse($(if ($on) { $bHi } else { $bOff }), ($ox + $col * $step), ($sy0 + $r * $step), $dot, $dot) } }
         }
     }
-    $bAmb.Dispose(); $bHi.Dispose(); $bOff.Dispose(); $pAmb.Dispose(); $pHi.Dispose(); $pThin.Dispose(); $fTop.Dispose(); $fSub.Dispose()
+    $bAmb.Dispose(); $bHi.Dispose(); $bOff.Dispose(); $pAmb.Dispose(); $pHi.Dispose(); $pThin.Dispose()
 }
 $global:CrtActiveClockIdx = 0
 function Show-CrtPureClockWidget {
     param([int]$InitialDialMode = 0)
     $amber = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $gray = [System.Drawing.ColorTranslator]::FromHtml("#8B949E"); $bgDark = [System.Drawing.ColorTranslator]::FromHtml("#0D1117")
-    $wSizes = @(@(260, 260), @(340, 340), @(440, 440), @(560, 560)); $wSt = @{ SizeIdx = 1; Dimmed = $false; DialMode = $InitialDialMode }
+    $wSizes = @(@(320, 260), @(420, 340), @(540, 440), @(680, 560)); $wSt = @{ SizeIdx = 1; Dimmed = $false; DialMode = $InitialDialMode }
     $wf = New-Object System.Windows.Forms.Form; $wf.FormBorderStyle = "None"; $wf.Size = New-Object System.Drawing.Size(340, 340); $wf.StartPosition = "CenterScreen"; $wf.BackColor = $bgDark; $wf.KeyPreview = $true; $wf.ShowInTaskbar = $false
     $wf.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($wf, $true, $null)
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($wSt.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $wf.Close() }.GetNewClosure()); $wf.Controls.Add($lblEsc)
     $face = New-Object System.Windows.Forms.PictureBox; $face.Location = New-Object System.Drawing.Point(16, 26); $face.Size = New-Object System.Drawing.Size(308, 294); $face.BackColor = $bgDark; $face.Cursor = "SizeAll"; $wf.Controls.Add($face)
     Enable-CrtWindowDrag -TargetForm $wf -Handles @($face, $wf)
-    $face.Add_Paint({ param($s, $e); $allZ = @(Get-CrtWorldClocks); if ($allZ.Count -gt 0) { $ix = [Math]::Max(0, [Math]::Min($allZ.Count - 1, $global:CrtActiveClockIdx)); Draw-CrtRetroClockFace -g $e.Graphics -rc (New-Object System.Drawing.Rectangle(0, 0, $s.Width, $s.Height)) -Mode $wSt.DialMode -Item $allZ[$ix] -Dimmed $wSt.Dimmed } }.GetNewClosure())
+    $face.Add_Paint({ param($s, $e); $allZ = @(Get-CrtWorldClocks); if ($allZ.Count -gt 0) { $ix = [Math]::Max(0, [Math]::Min($allZ.Count - 1, $global:CrtActiveClockIdx)); Draw-CrtRetroClockFace -g $e.Graphics -rc (New-Object System.Drawing.Rectangle(0, 0, $s.Width, $s.Height)) -Mode $wSt.DialMode -Item $allZ[$ix] -Dimmed $wSt.Dimmed -PureMode $true } }.GetNewClosure())
     $applyWLayout = { $nw = $wSizes[$wSt.SizeIdx][0]; $nh = $wSizes[$wSt.SizeIdx][1]; $wf.MinimumSize = New-Object System.Drawing.Size($nw, $nh); $wf.MaximumSize = New-Object System.Drawing.Size($nw, $nh); $wf.Size = New-Object System.Drawing.Size($nw, $nh); $wf.ClientSize = New-Object System.Drawing.Size($nw, $nh); $face.Size = New-Object System.Drawing.Size(($nw - 32), ($nh - 46)); $wf.Invalidate(); $face.Invalidate() }.GetNewClosure()
     $wf.Add_KeyDown({ param($s, $e); if ($e.Control -and ($e.KeyCode -in @("Add","Oemplus"))) { if ($wSt.SizeIdx -lt 3) { $wSt.SizeIdx++; & $applyWLayout }; $e.Handled = $true } elseif ($e.Control -and ($e.KeyCode -in @("Subtract","OemMinus"))) { if ($wSt.SizeIdx -gt 0) { $wSt.SizeIdx--; & $applyWLayout }; $e.Handled = $true } elseif ($e.KeyCode -eq "Tab") { $wSt.DialMode = ($wSt.DialMode + 1) % 3; $face.Invalidate(); $e.Handled = $true } elseif ($e.KeyCode -eq "Escape") { $wf.Close(); $e.Handled = $true } }.GetNewClosure())
     $wf.Add_Deactivate({ $wSt.Dimmed = $true; $lblEsc.ForeColor = $gray; $wf.Invalidate(); $face.Invalidate() }.GetNewClosure()); $wf.Add_Activated({ $wSt.Dimmed = $false; $lblEsc.ForeColor = $amber; $wf.Invalidate(); $face.Invalidate() }.GetNewClosure())
