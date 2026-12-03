@@ -2150,10 +2150,10 @@ function Send-CrtSmtpMail {
         $msg.Subject = $Subject; $msg.IsBodyHtml = $true; $escBody = [System.Net.WebUtility]::HtmlEncode($Body).Replace("`r`n", "<br>").Replace("`n", "<br>"); $msg.Body = "<div style=`"font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.65; color: #1a1a1a; background-color: #fdfcf8; padding: 24px 28px; border: 1px solid #d8d3c8; max-width: 720px; white-space: pre-wrap;`">$escBody</div>"; $msg.BodyEncoding = [System.Text.Encoding]::UTF8; $msg.SubjectEncoding = [System.Text.Encoding]::UTF8
         if ($AttachmentPath -and (Test-Path -LiteralPath $AttachmentPath -PathType Leaf)) { $att = New-Object System.Net.Mail.Attachment($AttachmentPath); $msg.Attachments.Add($att) }
         $smtp = New-Object System.Net.Mail.SmtpClient($global:CrtMailCfg.Host, [int]$global:CrtMailCfg.Port)
-        $smtp.EnableSsl = $true; $smtp.Credentials = New-Object System.Net.NetworkCredential($global:CrtMailCfg.User, $global:CrtMailCfg.Pass)
+        $smtp.UseDefaultCredentials = $false; $smtp.DeliveryMethod = [System.Net.Mail.SmtpDeliveryMethod]::Network; $smtp.EnableSsl = $true; $cleanPwd = ($global:CrtMailCfg.Pass -replace "\s+", ""); $smtp.Credentials = New-Object System.Net.NetworkCredential($global:CrtMailCfg.User.Trim(), $cleanPwd)
         $smtp.Send($msg); $msg.Dispose(); $smtp.Dispose()
         return "OK"
-    } catch { return "ERR: $($_.Exception.Message)" }
+    } catch { $em = if ($_.Exception.InnerException) { $_.Exception.InnerException.Message } else { $_.Exception.Message }; return "ERR: $em" }
 }
 function Show-CrtSmtpSettingsDialog {
     param($OwnerForm)
