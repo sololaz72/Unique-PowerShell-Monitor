@@ -455,7 +455,7 @@ function Show-MiniMonitoris {
     $tForm.BackColor = $bgDark
     $tForm.KeyPreview = $true
     $tForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($tForm, $true, $null)
-    $tForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $tForm.Add_HandleCreated({  })
 
     $lblEsc = New-Object System.Windows.Forms.Label
     $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18)
@@ -763,7 +763,7 @@ function Show-CrtCommandPalette {
     $cForm.BackColor = $bgDark
     $cForm.KeyPreview = $true
     $cForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($cForm, $true, $null)
-    $cForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $cForm.Add_HandleCreated({  })
 
     $cState = @{ Dimmed = $false; Filtered = @(); OwnerSess = $OwnerSession }
     $cForm.Tag = $cState
@@ -1007,7 +1007,7 @@ function Show-CrtEngineerCalc {
     $kForm.BackColor = $bgDark
     $kForm.KeyPreview = $true
     $kForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($kForm, $true, $null)
-    $kForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $kForm.Add_HandleCreated({  })
 
     $kState = @{ Dimmed = $false; DegMode = $true; Mem = 0.0; Expr = ""; Cur = "0"; JustEval = $false; OwnerSess = $OwnerSession }
     $kForm.Tag = $kState
@@ -1343,7 +1343,7 @@ function Show-CrtJobs {
     $jbSizes = @(@(820, 480), @(960, 580), @(1120, 700), @(1280, 800)); $jbState = @{ SizeIdx = 1; Dimmed = $false; Filtered = @() }
     $jbForm = New-Object System.Windows.Forms.Form; $jbForm.FormBorderStyle = "None"; $jbForm.Size = New-Object System.Drawing.Size(960, 580); $jbForm.StartPosition = "CenterScreen"; $jbForm.BackColor = $bgDark; $jbForm.KeyPreview = $true
     $jbForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($jbForm, $true, $null)
-    $jbForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $jbForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($jbState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $jbForm.Close() }.GetNewClosure()); $jbForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(924, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $jbForm -Handles @($lblHead, $jbForm); $jbForm.Controls.Add($lblHead)
@@ -1422,7 +1422,7 @@ function Show-CrtEnvReg {
     $erSizes = @(@(840, 500), @(980, 600), @(1140, 720), @(1320, 820)); $erState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; Filtered = @() }
     $erForm = New-Object System.Windows.Forms.Form; $erForm.FormBorderStyle = "None"; $erForm.Size = New-Object System.Drawing.Size(980, 600); $erForm.StartPosition = "CenterScreen"; $erForm.BackColor = $bgDark; $erForm.KeyPreview = $true
     $erForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($erForm, $true, $null)
-    $erForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $erForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($erState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $erForm.Close() }.GetNewClosure()); $erForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(944, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $erForm -Handles @($lblHead, $erForm); $erForm.Controls.Add($lblHead)
@@ -1506,7 +1506,7 @@ function Show-CrtAliases {
     $alSizes = @(@(840, 500), @(980, 600), @(1140, 720), @(1320, 820)); $alState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; Filtered = @() }
     $alForm = New-Object System.Windows.Forms.Form; $alForm.FormBorderStyle = "None"; $alForm.Size = New-Object System.Drawing.Size(980, 600); $alForm.StartPosition = "CenterScreen"; $alForm.BackColor = $bgDark; $alForm.KeyPreview = $true
     $alForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($alForm, $true, $null)
-    $alForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $alForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($alState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $alForm.Close() }.GetNewClosure()); $alForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(944, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $alForm -Handles @($lblHead, $alForm); $alForm.Controls.Add($lblHead)
@@ -1590,7 +1590,7 @@ function Show-CrtScheduler {
     $scSizes = @(@(840, 500), @(980, 600), @(1140, 720), @(1320, 820)); $scState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; Filtered = @() }
     $scForm = New-Object System.Windows.Forms.Form; $scForm.FormBorderStyle = "None"; $scForm.Size = New-Object System.Drawing.Size(980, 600); $scForm.StartPosition = "CenterScreen"; $scForm.BackColor = $bgDark; $scForm.KeyPreview = $true
     $scForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($scForm, $true, $null)
-    $scForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $scForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($scState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $scForm.Close() }.GetNewClosure()); $scForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(944, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $scForm -Handles @($lblHead, $scForm); $scForm.Controls.Add($lblHead)
@@ -1683,7 +1683,7 @@ function Show-CrtHashEncode {
     $heSizes = @(@(840, 480), @(980, 560), @(1140, 660), @(1320, 760)); $heState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; IsFile = $false; Filtered = @() }
     $heForm = New-Object System.Windows.Forms.Form; $heForm.FormBorderStyle = "None"; $heForm.Size = New-Object System.Drawing.Size(980, 560); $heForm.StartPosition = "CenterScreen"; $heForm.BackColor = $bgDark; $heForm.KeyPreview = $true
     $heForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($heForm, $true, $null)
-    $heForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $heForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($heState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $heForm.Close() }.GetNewClosure()); $heForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(944, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $heForm -Handles @($lblHead, $heForm); $heForm.Controls.Add($lblHead)
@@ -1770,7 +1770,7 @@ function Show-CrtDataInspector {
     $dtSizes = @(@(860, 520), @(1000, 620), @(1180, 740), @(1360, 840)); $dtState = @{ SizeIdx = 1; Dimmed = $false; Minify = $false; SrcName = "Sample"; RawSrc = '{"app":"Unique PowerShell Monitor","version":"v57","bilingual":["EN","HU"],"crt":{"amber":"#D98A00","dark":"#0D1117"}}'; LastOut = "" }
     $dtForm = New-Object System.Windows.Forms.Form; $dtForm.FormBorderStyle = "None"; $dtForm.Size = New-Object System.Drawing.Size(1000, 620); $dtForm.StartPosition = "CenterScreen"; $dtForm.BackColor = $bgDark; $dtForm.KeyPreview = $true
     $dtForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($dtForm, $true, $null)
-    $dtForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $dtForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($dtState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $dtForm.Close() }.GetNewClosure()); $dtForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(964, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $dtForm -Handles @($lblHead, $dtForm); $dtForm.Controls.Add($lblHead)
@@ -1840,7 +1840,7 @@ function Show-CrtDiff {
     $dfSizes = @(@(860, 520), @(1000, 620), @(1180, 740), @(1360, 840)); $dfState = @{ SizeIdx = 1; Dimmed = $false; OnlyDiff = $true; NameA = "Sample_A"; NameB = "Sample_B"; LinesA = @("version=v57", "lang=EN", "theme=amber"); LinesB = @("version=v58", "lang=EN", "theme=amber", "module=DIFF"); Filtered = @() }
     $dfForm = New-Object System.Windows.Forms.Form; $dfForm.FormBorderStyle = "None"; $dfForm.Size = New-Object System.Drawing.Size(1000, 620); $dfForm.StartPosition = "CenterScreen"; $dfForm.BackColor = $bgDark; $dfForm.KeyPreview = $true
     $dfForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($dfForm, $true, $null)
-    $dfForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $dfForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($dfState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $dfForm.Close() }.GetNewClosure()); $dfForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(964, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $dfForm -Handles @($lblHead, $dfForm); $dfForm.Controls.Add($lblHead)
@@ -1918,7 +1918,7 @@ function Show-CrtRegexLab {
     $rxSizes = @(@(860, 520), @(1000, 620), @(1180, 740), @(1360, 840)); $rxState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; SrcName = "Sample"; RawSrc = "Server 192.168.1.10 (admin@example.com) -> https://github.com on 2026-12-03 #D98A00"; Filtered = @() }
     $rxForm = New-Object System.Windows.Forms.Form; $rxForm.FormBorderStyle = "None"; $rxForm.Size = New-Object System.Drawing.Size(1000, 620); $rxForm.StartPosition = "CenterScreen"; $rxForm.BackColor = $bgDark; $rxForm.KeyPreview = $true
     $rxForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($rxForm, $true, $null)
-    $rxForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $rxForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($rxState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $rxForm.Close() }.GetNewClosure()); $rxForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(964, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $rxForm -Handles @($lblHead, $rxForm); $rxForm.Controls.Add($lblHead)
@@ -2002,7 +2002,7 @@ function Show-CrtReport {
     $rpSizes = @(@(860, 500), @(1000, 580), @(1180, 700), @(1360, 800)); $rpState = @{ SizeIdx = 1; Dimmed = $false; Lines = @() }
     $rpForm = New-Object System.Windows.Forms.Form; $rpForm.FormBorderStyle = "None"; $rpForm.Size = New-Object System.Drawing.Size(1000, 580); $rpForm.StartPosition = "CenterScreen"; $rpForm.BackColor = $bgDark; $rpForm.KeyPreview = $true
     $rpForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($rpForm, $true, $null)
-    $rpForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $rpForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($rpState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $rpForm.Close() }.GetNewClosure()); $rpForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(964, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $rpForm -Handles @($lblHead, $rpForm); $rpForm.Controls.Add($lblHead)
@@ -2076,7 +2076,7 @@ function Show-CrtPasswordGen {
     $pwSizes = @(@(860, 480), @(1000, 560), @(1180, 660), @(1360, 760)); $pwState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; Len = 16; CustomPw = ""; Items = @() }
     $pwForm = New-Object System.Windows.Forms.Form; $pwForm.FormBorderStyle = "None"; $pwForm.Size = New-Object System.Drawing.Size(1000, 560); $pwForm.StartPosition = "CenterScreen"; $pwForm.BackColor = $bgDark; $pwForm.KeyPreview = $true
     $pwForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($pwForm, $true, $null)
-    $pwForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $pwForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($pwState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $pwForm.Close() }.GetNewClosure()); $pwForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(964, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $pwForm -Handles @($lblHead, $pwForm); $pwForm.Controls.Add($lblHead)
@@ -2161,7 +2161,7 @@ function Show-CrtMailSender {
     $mlSizes = @(@(860, 520), @(1000, 620), @(1180, 740), @(1360, 840)); $mlState = @{ SizeIdx = 1; Dimmed = $false; AttPath = "" }
     $mlForm = New-Object System.Windows.Forms.Form; $mlForm.FormBorderStyle = "None"; $mlForm.Size = New-Object System.Drawing.Size(1000, 620); $mlForm.StartPosition = "CenterScreen"; $mlForm.BackColor = $bgDark; $mlForm.KeyPreview = $true
     $mlForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($mlForm, $true, $null)
-    $mlForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $mlForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($mlState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $mlForm.Close() }.GetNewClosure()); $mlForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(964, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $mlForm -Handles @($lblHead, $mlForm); $mlForm.Controls.Add($lblHead)
@@ -2248,7 +2248,7 @@ function Show-CrtWindowsGui {
     $wgSizes = @(@(840, 500), @(980, 600), @(1140, 720), @(1320, 820)); $wgState = @{ SizeIdx = 1; Dimmed = $false; Mode = 0; Filtered = @() }
     $wgForm = New-Object System.Windows.Forms.Form; $wgForm.FormBorderStyle = "None"; $wgForm.Size = New-Object System.Drawing.Size(980, 600); $wgForm.StartPosition = "CenterScreen"; $wgForm.BackColor = $bgDark; $wgForm.KeyPreview = $true
     $wgForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($wgForm, $true, $null)
-    $wgForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $wgForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($wgState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $wgForm.Close() }.GetNewClosure()); $wgForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(944, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $wgForm -Handles @($lblHead, $wgForm); $wgForm.Controls.Add($lblHead)
@@ -2311,7 +2311,7 @@ function Show-CrtWatcher {
     $wSizes = @(@(800, 480), @(940, 580), @(1120, 700), @(1300, 800)); $wState = @{ SizeIdx = 1; Dimmed = $false; Filtered = @() }
     $wForm = New-Object System.Windows.Forms.Form; $wForm.FormBorderStyle = "None"; $wForm.Size = New-Object System.Drawing.Size(940, 580); $wForm.StartPosition = "CenterScreen"; $wForm.BackColor = $bgDark; $wForm.KeyPreview = $true
     $wForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($wForm, $true, $null)
-    $wForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $wForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($wState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $wForm.Close() }.GetNewClosure()); $wForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(904, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $wForm -Handles @($lblHead, $wForm); $wForm.Controls.Add($lblHead)
@@ -2351,7 +2351,7 @@ function Show-CrtLogs {
     $lSizes = @(@(800, 480), @(940, 580), @(1120, 700), @(1300, 800)); $lState = @{ SizeIdx = 1; Dimmed = $false; KindMode = 0; AllRows = @(); Filtered = @() }
     $lForm = New-Object System.Windows.Forms.Form; $lForm.FormBorderStyle = "None"; $lForm.Size = New-Object System.Drawing.Size(940, 580); $lForm.StartPosition = "CenterScreen"; $lForm.BackColor = $bgDark; $lForm.KeyPreview = $true
     $lForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($lForm, $true, $null)
-    $lForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $lForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($lState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $lForm.Close() }.GetNewClosure()); $lForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Text = "[MONITOR LOGS CRT]"; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(904, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $lForm -Handles @($lblHead, $lForm); $lForm.Controls.Add($lblHead)
@@ -2392,7 +2392,7 @@ function Show-CrtSnippets {
     $sSizes = @(@(780, 480), @(920, 580), @(1100, 700), @(1280, 800)); $sState = @{ SizeIdx = 1; Dimmed = $false; Filtered = @() }
     $sForm = New-Object System.Windows.Forms.Form; $sForm.FormBorderStyle = "None"; $sForm.Size = New-Object System.Drawing.Size(920, 580); $sForm.StartPosition = "CenterScreen"; $sForm.BackColor = $bgDark; $sForm.KeyPreview = $true
     $sForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($sForm, $true, $null)
-    $sForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $sForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") }); $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($sState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure()); $lblEsc.Add_Click({ $sForm.Close() }.GetNewClosure()); $sForm.Controls.Add($lblEsc)
     $lblHead = New-Object System.Windows.Forms.Label; $lblHead.Text = "[MONITOR SNIPPETS CRT]"; $lblHead.Location = New-Object System.Drawing.Point(18, 22); $lblHead.Size = New-Object System.Drawing.Size(884, 22); $lblHead.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblHead.BackColor = $bgDark; $lblHead.ForeColor = $amber; $lblHead.Cursor = "SizeAll"; Enable-CrtWindowDrag -TargetForm $sForm -Handles @($lblHead, $sForm); $sForm.Controls.Add($lblHead)
@@ -2430,7 +2430,7 @@ function Show-CrtNetMonitor {
     $nSizes = @(@(820, 500), @(980, 620), @(1160, 740), @(1340, 840)); $nState = @{ SizeIdx = 1; Dimmed = $false; ListenOnly = $false; AllRows = @(); Filtered = @() }
     $nForm = New-Object System.Windows.Forms.Form; $nForm.FormBorderStyle = "None"; $nForm.Size = New-Object System.Drawing.Size(980, 620); $nForm.StartPosition = "CenterScreen"; $nForm.BackColor = $bgDark; $nForm.KeyPreview = $true
     $nForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($nForm, $true, $null)
-    $nForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $nForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") })
     $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($nState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure())
@@ -2477,7 +2477,7 @@ function Show-CrtBookmarks {
     $bmSizes = @(@(760, 460), @(900, 560), @(1080, 680), @(1260, 780)); $bmState = @{ SizeIdx = 1; Dimmed = $false; Filtered = @() }
     $bmForm = New-Object System.Windows.Forms.Form; $bmForm.FormBorderStyle = "None"; $bmForm.Size = New-Object System.Drawing.Size(900, 560); $bmForm.StartPosition = "CenterScreen"; $bmForm.BackColor = $bgDark; $bmForm.KeyPreview = $true
     $bmForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($bmForm, $true, $null)
-    $bmForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $bmForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") })
     $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($bmState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure())
@@ -2518,7 +2518,7 @@ function Show-CrtClipboard {
     $cbSizes = @(@(780, 480), @(920, 580), @(1100, 700), @(1280, 800)); $cbState = @{ SizeIdx = 1; Dimmed = $false; AllTabs = $false; SrcMode = 0; Filtered = @() }
     $cbForm = New-Object System.Windows.Forms.Form; $cbForm.FormBorderStyle = "None"; $cbForm.Size = New-Object System.Drawing.Size(920, 580); $cbForm.StartPosition = "CenterScreen"; $cbForm.BackColor = $bgDark; $cbForm.KeyPreview = $true
     $cbForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($cbForm, $true, $null)
-    $cbForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $cbForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") })
     $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($cbState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure())
@@ -2576,7 +2576,7 @@ function Enable-CrtChrome {
         $tot = 1; $vis = 1; $top = 0
         if ($ScrollCtrl -is [System.Windows.Forms.ListBox]) {
             $tot = [Math]::Max(1, $ScrollCtrl.Items.Count); $vis = [Math]::Max(1, [int]($ScrollCtrl.Height / [Math]::Max(12, $ScrollCtrl.ItemHeight))); $top = $ScrollCtrl.TopIndex
-        } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { $tot = [Math]::Max(1, $ScrollCtrl.Lines.Count); $vis = [Math]::Max(1, [int]($ScrollCtrl.Height / [Math]::Max(12, $ScrollCtrl.Font.Height))); $top = [int][Win32Api]::SendMessage($ScrollCtrl.Handle, 0x00CE, [IntPtr]::Zero, [IntPtr]::Zero) }
+        } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { $tot = [Math]::Max(1, ([Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00BA, 0, 0)).ToInt32()); $vis = [Math]::Max(1, [int]($ScrollCtrl.Height / [Math]::Max(12, $ScrollCtrl.Font.Height))); $top = ([Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00CE, 0, 0)).ToInt32() }
         if ($tot -le $vis) { $sbThumb.Top = 2; $sbThumb.Height = [Math]::Max(16, $sbTrack.Height - 4) }
         else {
             $th = [Math]::Max(22, [int](($vis / $tot) * ($sbTrack.Height - 4))); $maxT = [Math]::Max(1, $sbTrack.Height - 4 - $th); $maxIdx = [Math]::Max(1, $tot - $vis)
@@ -2587,12 +2587,12 @@ function Enable-CrtChrome {
         param([int]$Delta)
         if ($ScrollCtrl -is [System.Windows.Forms.ListBox]) {
             $ScrollCtrl.TopIndex = [Math]::Max(0, [Math]::Min([Math]::Max(0, $ScrollCtrl.Items.Count - 1), $ScrollCtrl.TopIndex + $Delta))
-        } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { [void][Win32Api]::SendMessage($ScrollCtrl.Handle, 0x00B6, [IntPtr]::Zero, [IntPtr]$Delta) }
+        } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { [void][Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00B6, 0, [int]$Delta) }
         & $syncSb
     }.GetNewClosure()
     $sbTrack.Add_Paint({ param($s, $e); $amb = if (([System.Windows.Forms.Form]::ActiveForm -ne $TargetForm) -or ($GetDimmed -and (& $GetDimmed))) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") }; $pn = New-Object System.Drawing.Pen($amb, 1); $e.Graphics.DrawRectangle($pn, 0, 0, ($s.Width - 1), ($s.Height - 1)); $pn.Dispose() }.GetNewClosure())
     $sbThumb.Add_MouseDown({ param($s, $e); if ($e.Button -eq "Left") { $st.Drag = $true; $st.OffY = $e.Y } }.GetNewClosure())
-    $sbThumb.Add_MouseMove({ param($s, $e); if ($st.Drag) { $trH = [Math]::Max(1, $sbTrack.Height - 4 - $sbThumb.Height); $nt = [Math]::Min($trH, [Math]::Max(0, $sbThumb.Top - 2 + ($e.Y - $st.OffY))); $sbThumb.Top = 2 + $nt; $ratio = $nt / $trH; if ($ScrollCtrl -is [System.Windows.Forms.ListBox]) { $ScrollCtrl.TopIndex = [int]($ratio * [Math]::Max(0, $ScrollCtrl.Items.Count - 1)) } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { $curT = [int][Win32Api]::SendMessage($ScrollCtrl.Handle, 0x00CE, [IntPtr]::Zero, [IntPtr]::Zero); $tgtL = [int]($ratio * [Math]::Max(0, $ScrollCtrl.Lines.Count - 1)); [void][Win32Api]::SendMessage($ScrollCtrl.Handle, 0x00B6, [IntPtr]::Zero, [IntPtr]($tgtL - $curT)) } } }.GetNewClosure())
+    $sbThumb.Add_MouseMove({ param($s, $e); if ($st.Drag) { $trH = [Math]::Max(1, $sbTrack.Height - 4 - $sbThumb.Height); $nt = [Math]::Min($trH, [Math]::Max(0, $sbThumb.Top - 2 + ($e.Y - $st.OffY))); $sbThumb.Top = 2 + $nt; $ratio = $nt / $trH; if ($ScrollCtrl -is [System.Windows.Forms.ListBox]) { $ScrollCtrl.TopIndex = [int]($ratio * [Math]::Max(0, $ScrollCtrl.Items.Count - 1)) } elseif ($ScrollCtrl -is [System.Windows.Forms.TextBoxBase]) { $curT = ([Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00CE, 0, 0)).ToInt32(); $allL = ([Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00BA, 0, 0)).ToInt32(); $tgtL = [int]($ratio * [Math]::Max(0, $allL - 1)); [void][Win32Drag]::SendMessage($ScrollCtrl.Handle, 0x00B6, 0, [int]($tgtL - $curT)) } } }.GetNewClosure())
     $sbThumb.Add_MouseUp({ $st.Drag = $false }.GetNewClosure())
     $TargetForm.Add_MouseMove({ param($s, $e); $mX = [int]($TargetForm.Width / 2); $h = $TargetForm.Height; $uH = ($e.Y -ge ($h - 24) -and $e.X -ge ($mX - 46) -and $e.X -le ($mX - 16)); $dH = ($e.Y -ge ($h - 24) -and $e.X -ge ($mX + 16) -and $e.X -le ($mX + 46)); $mH = ($e.Y -le 22 -and $e.X -ge ($mX - 46) -and $e.X -le ($mX - 16)); $pH = ($e.Y -le 22 -and $e.X -ge ($mX + 16) -and $e.X -le ($mX + 46)); if ($uH -ne $st.UpHov -or $dH -ne $st.DownHov -or $mH -ne $st.MinusHov -or $pH -ne $st.PlusHov) { $st.UpHov = $uH; $st.DownHov = $dH; $st.MinusHov = $mH; $st.PlusHov = $pH; $TargetForm.Invalidate() } }.GetNewClosure())
     $TargetForm.Add_MouseDown({ param($s, $e); if ($e.Button -ne "Left") { return }; $mX = [int]($TargetForm.Width / 2); $h = $TargetForm.Height; $uH = ($e.Y -ge ($h - 24) -and $e.X -ge ($mX - 46) -and $e.X -le ($mX - 16)); $dH = ($e.Y -ge ($h - 24) -and $e.X -ge ($mX + 16) -and $e.X -le ($mX + 46)); $mH = ($e.Y -le 22 -and $e.X -ge ($mX - 46) -and $e.X -le ($mX - 16)); $pH = ($e.Y -le 22 -and $e.X -ge ($mX + 16) -and $e.X -le ($mX + 46)); if ($uH) { & $scrollStep -6 } elseif ($dH) { & $scrollStep 6 } elseif ($mH -and $OnZoomOut) { & $OnZoomOut; & $syncSb } elseif ($pH -and $OnZoomIn) { & $OnZoomIn; & $syncSb } }.GetNewClosure())
@@ -2607,7 +2607,7 @@ function Show-CrtHelp {
     $hSizes = @(@(860, 500), @(1040, 620), @(1200, 720), @(1360, 820)); $hState = @{ SizeIdx = 1; Dimmed = $false; Filtered = @() }
     $hForm = New-Object System.Windows.Forms.Form; $hForm.FormBorderStyle = "None"; $hForm.Size = New-Object System.Drawing.Size(900, 580); $hForm.StartPosition = "CenterScreen"; $hForm.BackColor = $bgDark; $hForm.KeyPreview = $true
     $hForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($hForm, $true, $null)
-    $hForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $hForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") })
     $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($hState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure())
@@ -2651,7 +2651,7 @@ function Show-CrtSystemMonitor {
     $sForm.FormBorderStyle = "None"; $sForm.Size = New-Object System.Drawing.Size(920, 600)
     $sForm.StartPosition = "CenterScreen"; $sForm.BackColor = $bgDark; $sForm.KeyPreview = $true
     $sForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($sForm, $true, $null)
-    $sForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $sForm.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
     $lblEsc.Add_MouseEnter({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $this.ForeColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117") })
     $lblEsc.Add_MouseLeave({ $this.BackColor = [System.Drawing.ColorTranslator]::FromHtml("#0D1117"); $this.ForeColor = if ($sState.Dimmed) { [System.Drawing.ColorTranslator]::FromHtml("#8B949E") } else { [System.Drawing.ColorTranslator]::FromHtml("#D98A00") } }.GetNewClosure())
@@ -2733,7 +2733,7 @@ function Show-CrtProcessManager {
     $pForm.BackColor = $bgDark
     $pForm.KeyPreview = $true; $pForm.Add_KeyDown({ param($s, $e) if ($e.Control -and ($e.KeyCode -in @("Add","Oemplus"))) { if ($pSizeState.Idx -lt 2) { $pSizeState.Idx++; & $applyProcLayout }; $e.Handled = $true; $e.SuppressKeyPress = $true; return } elseif ($e.Control -and ($e.KeyCode -in @("Subtract","OemMinus"))) { if ($pSizeState.Idx -gt 0) { $pSizeState.Idx--; & $applyProcLayout }; $e.Handled = $true; $e.SuppressKeyPress = $true; return };  }.GetNewClosure())
     $pForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($pForm, $true, $null)
-    $pForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $pForm.Add_HandleCreated({  })
 
     $lblEsc = New-Object System.Windows.Forms.Label
     $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18)
@@ -3051,7 +3051,7 @@ function Show-CrtCommander {
     $ncForm.BackColor = $bgDark
     $ncForm.KeyPreview = $true
     $ncForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($ncForm, $true, $null)
-    $ncForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $ncForm.Add_HandleCreated({  })
 
     $lblEsc = New-Object System.Windows.Forms.Label
     $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18)
@@ -3391,7 +3391,7 @@ function Show-CrtPromptInput {
     $amber = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $gray = [System.Drawing.ColorTranslator]::FromHtml("#8B949E"); $bgDark = [System.Drawing.ColorTranslator]::FromHtml("#0D1117")
     $pDlg = New-Object System.Windows.Forms.Form; $pDlg.FormBorderStyle = "None"; $pDlg.Size = New-Object System.Drawing.Size(580, 224); $pDlg.StartPosition = "Manual"; $pDlg.TopMost = $true; $pDlg.BackColor = $bgDark; $pDlg.KeyPreview = $true; $pDlg.Tag = $null
     $pDlg.Add_Load({ $refW = if ($form -and -not $form.IsDisposed) { $form.Bounds } else { [System.Windows.Forms.Screen]::FromPoint([System.Windows.Forms.Cursor]::Position).WorkingArea }; $this.Location = New-Object System.Drawing.Point(($refW.X + [int](($refW.Width - $this.Width) / 2)), ($refW.Y + [int](($refW.Height - $this.Height) / 2))) })
-    $pDlg.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $pDlg.Add_HandleCreated({  })
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = (T "EscCancel"); $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"; $lblEsc.Add_Click({ $pDlg.Close() }); $pDlg.Controls.Add($lblEsc)
     $lblH = New-Object System.Windows.Forms.Label; $lblH.Text = "  $TitleText"; $lblH.Location = New-Object System.Drawing.Point(16, 25); $lblH.Size = New-Object System.Drawing.Size(548, 26); $lblH.TextAlign = "MiddleLeft"; $lblH.Font = New-Object System.Drawing.Font("Consolas", 10, [System.Drawing.FontStyle]::Bold); $lblH.BackColor = $amber; $lblH.ForeColor = $bgDark; $pDlg.Controls.Add($lblH)
     $lblP = New-Object System.Windows.Forms.Label; $lblP.Text = $PromptText; $lblP.Location = New-Object System.Drawing.Point(18, 60); $lblP.Size = New-Object System.Drawing.Size(544, 46); $lblP.Font = New-Object System.Drawing.Font("Consolas", 9.5); $lblP.ForeColor = $amber; $lblP.BackColor = $bgDark; $pDlg.Controls.Add($lblP)
@@ -3416,7 +3416,7 @@ function Show-CrtConfirmDialog {
     $dlg.BackColor = $bgDark
     $dlg.KeyPreview = $true
     $dlg.Tag = $false
-    $dlg.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $dlg.Add_HandleCreated({  })
 
     $lblEsc = New-Object System.Windows.Forms.Label
     $lblEsc.Text = (T "EscCancel")
@@ -3504,7 +3504,7 @@ function Show-CrtFileEditor {
     $edForm.BackColor = $bgDark
     $edForm.KeyPreview = $true; $edForm.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($edForm, $true, $null)
     $edForm.Tag = @{ Path = $FilePath; UpHov = $false; DownHov = $false; MinusHov = $false; PlusHov = $false }
-    $edForm.Add_HandleCreated({ try { $pref = 1; [Win32Api]::DwmSetWindowAttribute($this.Handle, 33, [ref]$pref, 4) } catch {} })
+    $edForm.Add_HandleCreated({  })
 
     $lblEscClose = New-Object System.Windows.Forms.Label
     $lblEscClose.Text = (T "EscExit")
