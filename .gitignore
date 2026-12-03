@@ -1,0 +1,12 @@
+﻿.SynologyWorkingDirectory/
+Backups/
+Logs/
+Sessions/
+inbox/
+Iphone/
+hiba.md
+FUNCTIONAL_ROADMAP.md
+*.json
+!lang.json
+*UniqueMonitor_Vault*
+*CLEAN-CORE*
