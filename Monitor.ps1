@@ -162,7 +162,7 @@ $script:LayoutCmdBar = {
             @($btnSched, $btnJobs, $btnAlias, $btnEnv),
             @($btnWin, $btnProc, $btnNet, $btnSys),
             @($btnHelp, $btnScrollNav), @($btnCalc),
-            @($btnRestoreLast, $btnBrowseSessions, $btnLang)
+            @($btnRestoreLast, $btnBrowseSessions), @($btnLang)
         )
         $ordered = New-Object System.Collections.ArrayList
         $gapAfter = @{}
@@ -181,12 +181,12 @@ $script:LayoutCmdBar = {
         if ($cnt -lt 2) { return }
         $rightBtnPanel.SuspendLayout()
         $rightBtnPanel.Controls.Clear()
-        $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps) / $cnt))
-        $remW = ($availW - $totalGaps) - ($btnW * $cnt)
+        $langW = 44; $stdCnt = $cnt - 1; $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps - $langW) / $stdCnt))
+        $remW = ($availW - $totalGaps - $langW) - ($btnW * $stdCnt)
         for ($i = 0; $i -lt $cnt; $i++) {
             $b = $ordered[$i]
             $b.AutoSize = $false
-            $wThis = $btnW + $(if ($i -lt $remW) { 1 } else { 0 })
+            $wThis = if ($b -eq $btnLang) { $langW } else { $btnW + $(if ($i -lt $remW) { 1 } else { 0 }) }
             $b.Size = New-Object System.Drawing.Size($wThis, 26)
             $b.TextAlign = "MiddleCenter"
             $b.Margin = New-Object System.Windows.Forms.Padding(0, 0, $gapAfter[$i], 0)
