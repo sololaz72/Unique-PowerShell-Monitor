@@ -2368,12 +2368,18 @@ function Draw-CrtRetroClockFace {
         for ($i = 0; $i -lt 8; $i++) {
             $ch = $txt[$i]; $bx = $sx0 + $i * ($dw + 2)
             if ($ch -eq ':') { $cb = if ($ss % 2 -eq 0) { $bHi } else { $bOff }; $g.FillEllipse($cb, ($bx + [int]($dw/2) - $th), ($sy0 + [int]($dh*0.32)), ($th*2), ($th*2)); $g.FillEllipse($cb, ($bx + [int]($dw/2) - $th), ($sy0 + [int]($dh*0.64)), ($th*2), ($th*2)); continue }
-            $mask = $segMap[[string]$ch]; $wS = $dw - $th - 4; $hS = [int](($dh - $th) / 2) - 2
-            $rects = @(
-                @(($bx + $th), $sy0, $wS, $th), @(($bx + $dw - $th), ($sy0 + $th), $th, $hS), @(($bx + $dw - $th), ($sy0 + $th + $hS + 2), $th, $hS),
-                @(($bx + $th), ($sy0 + $dh - $th), $wS, $th), @($bx, ($sy0 + $th + $hS + 2), $th, $hS), @($bx, ($sy0 + $th), $th, $hS), @(($bx + $th), ($sy0 + [int]($dh/2) - [int]($th/2)), $wS, $th)
+            $mask = $segMap[[string]$ch]; $hf = [Math]::Max(2, [int]($th / 2)); $gap = 2; $x0 = $bx + $hf; $x1 = $bx + $dw - $hf; $y0 = $sy0 + $hf; $ym = $sy0 + [int]($dh / 2); $y1 = $sy0 + $dh - $hf
+            $sl = { param([int]$px, [int]$py) New-Object System.Drawing.Point(($px + [int](($sy0 + $dh - $py) * 0.08)), $py) }
+            $polys = @(
+                [System.Drawing.Point[]]@((& $sl ($x0+$gap) $y0), (& $sl ($x0+$hf+$gap) ($y0-$hf)), (& $sl ($x1-$hf-$gap) ($y0-$hf)), (& $sl ($x1-$gap) $y0), (& $sl ($x1-$hf-$gap) ($y0+$hf)), (& $sl ($x0+$hf+$gap) ($y0+$hf))),
+                [System.Drawing.Point[]]@((& $sl $x1 ($y0+$gap)), (& $sl ($x1+$hf) ($y0+$hf+$gap)), (& $sl ($x1+$hf) ($ym-$hf-$gap)), (& $sl $x1 ($ym-$gap)), (& $sl ($x1-$hf) ($ym-$hf-$gap)), (& $sl ($x1-$hf) ($y0+$hf+$gap))),
+                [System.Drawing.Point[]]@((& $sl $x1 ($ym+$gap)), (& $sl ($x1+$hf) ($ym+$hf+$gap)), (& $sl ($x1+$hf) ($y1-$hf-$gap)), (& $sl $x1 ($y1-$gap)), (& $sl ($x1-$hf) ($y1-$hf-$gap)), (& $sl ($x1-$hf) ($ym+$hf+$gap))),
+                [System.Drawing.Point[]]@((& $sl ($x0+$gap) $y1), (& $sl ($x0+$hf+$gap) ($y1-$hf)), (& $sl ($x1-$hf-$gap) ($y1-$hf)), (& $sl ($x1-$gap) $y1), (& $sl ($x1-$hf-$gap) ($y1+$hf)), (& $sl ($x0+$hf+$gap) ($y1+$hf))),
+                [System.Drawing.Point[]]@((& $sl $x0 ($ym+$gap)), (& $sl ($x0+$hf) ($ym+$hf+$gap)), (& $sl ($x0+$hf) ($y1-$hf-$gap)), (& $sl $x0 ($y1-$gap)), (& $sl ($x0-$hf) ($y1-$hf-$gap)), (& $sl ($x0-$hf) ($ym+$hf+$gap))),
+                [System.Drawing.Point[]]@((& $sl $x0 ($y0+$gap)), (& $sl ($x0+$hf) ($y0+$hf+$gap)), (& $sl ($x0+$hf) ($ym-$hf-$gap)), (& $sl $x0 ($ym-$gap)), (& $sl ($x0-$hf) ($ym-$hf-$gap)), (& $sl ($x0-$hf) ($y0+$hf+$gap))),
+                [System.Drawing.Point[]]@((& $sl ($x0+$gap) $ym), (& $sl ($x0+$hf+$gap) ($ym-$hf)), (& $sl ($x1-$hf-$gap) ($ym-$hf)), (& $sl ($x1-$gap) $ym), (& $sl ($x1-$hf-$gap) ($ym+$hf)), (& $sl ($x0+$hf+$gap) ($ym+$hf)))
             )
-            for ($sIdx = 0; $sIdx -lt 7; $sIdx++) { $on = (($mask -band (1 -shl $sIdx)) -ne 0); $g.FillRectangle($(if ($on) { $bHi } else { $bOff }), $rects[$sIdx][0], $rects[$sIdx][1], $rects[$sIdx][2], $rects[$sIdx][3]) }
+            for ($sIdx = 0; $sIdx -lt 7; $sIdx++) { $on = (($mask -band (1 -shl $sIdx)) -ne 0); $g.FillPolygon($(if ($on) { $bHi } else { $bOff }), $polys[$sIdx]) }
         }
     } else {
         $fnt5x7 = @{ '0'=@("01110","10001","10011","10101","11001","10001","01110"); '1'=@("00100","01100","00100","00100","00100","00100","01110"); '2'=@("01110","10001","00001","00110","01000","10000","11111"); '3'=@("11111","00010","00100","00110","00001","10001","01110"); '4'=@("00010","00110","01010","10010","11111","00010","00010"); '5'=@("11111","10000","11110","00001","00001","10001","01110"); '6'=@("00110","01000","10000","11110","10001","10001","01110"); '7'=@("11111","00001","00010","00100","01000","01000","01000"); '8'=@("01110","10001","10001","01110","10001","10001","01110"); '9'=@("01110","10001","10001","01111","00001","00010","01100"); ':'=@("00000","00100","00100","00000","00100","00100","00000") }
