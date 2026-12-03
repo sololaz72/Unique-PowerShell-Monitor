@@ -1,12 +1,12 @@
-﻿# Unique PowerShell Monitor (`v62`)
+﻿# Unique PowerShell Monitor (`v63`)
 
-A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed PowerShell terminal workspace and utility ecosystem** for Windows — featuring a **live `EN / HU` bilingual UI toggle** (`lang.json`), relative portability (`$ScriptDir`), and 23 integrated CRT modules.
+A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed PowerShell terminal workspace and utility ecosystem** for Windows — featuring a **live `EN / HU` bilingual UI toggle** (`lang.json`), relative portability (`$ScriptDir`), and 24 integrated CRT modules.
 
 *(Magyar leírás lentebb / Hungarian overview below)*
 
 ---
 
-## Key Features (`v62` — Public Release Ready)
+## Key Features (`v63` — Public Release Ready)
 
 * **Live Bilingual Interface (`EN` / `HU`):** Defaults to English (`EN`) for international users, with a 1-click toolbar toggle (`EN` / `HU`) and CLI command (`lang`, `lang en`, `lang hu`) persisted in `lang.json`.
 * **100% Portable & Relative Paths (`$ScriptDir`):** All data stores (`Logs\`, `inbox\`, `aliases.json`, `bookmarks.json`, `clipboard.json`, `snippets.json`, `lang.json`) resolve relative to `$ScriptDir` with zero hardcoded paths.
@@ -57,7 +57,7 @@ A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed Power
 
 ## Magyar összefoglaló (`HU`)
 
-Egyedi, borostyánsárga (`#D98A00`) és mély éjsötét (`#0D1117`) **CRT stílusú, többfüles PowerShell terminál-munkakörnyezet és segédprogram-ökoszisztéma** Windows rendszerre, **élő kétnyelvű (`EN / HU`) felülettel**, 100%-ban relatív (`$ScriptDir`) hordozhatósággal és 23 beépített CRT modullal (`WIN`, `MC`, `CLIP`, `BM`, `SNIP`, `WATCH`, `SYS`, `PROC`, `NET`, `LOGS`, `HELP`, `CALC`). A felső sáv jobb szélén található **`EN` / `HU`** gombbal vagy a **`lang`** paranccsal bármikor azonnal váltható a kezelőfelület nyelve.
+Egyedi, borostyánsárga (`#D98A00`) és mély éjsötét (`#0D1117`) **CRT stílusú, többfüles PowerShell terminál-munkakörnyezet és segédprogram-ökoszisztéma** Windows rendszerre, **élő kétnyelvű (`EN / HU`) felülettel**, 100%-ban relatív (`$ScriptDir`) hordozhatósággal és 24 beépített CRT modullal (`WIN`, `MC`, `CLIP`, `BM`, `SNIP`, `WATCH`, `SYS`, `PROC`, `NET`, `LOGS`, `HELP`, `CALC`). A felső sáv jobb szélén található **`EN` / `HU`** gombbal vagy a **`lang`** paranccsal bármikor azonnal váltható a kezelőfelület nyelve.
 ### SMTP Mail Setup (MAIL / Ctrl + Alt + E)
 - Click **SMTP Setup** (SMTP Beállít) inside the **Monitor SMTP Mail CRT** window to configure your SMTP server (://gmail.com, Port 587), email address, and **16-character App Password** (saved locally in mail_cfg.json, excluded from Git via .gitignore).
 - Supports file attachments (**Attach File**) and formats outgoing emails in classic **Courier New mechanical typewriter typography**.
