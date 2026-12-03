@@ -185,6 +185,25 @@ $script:LayoutCmdBar = {
         $remW = ($availW - $totalGaps - $compTotal) - ($btnW * $stdCnt); $stdIdx = 0
         for ($i = 0; $i -lt $cnt; $i++) {
             $b = $ordered[$i]
+            if (-not $b.Tag -or [string]$b.Tag -notmatch 'CRTFLAG') {
+                $b.Tag = "CRTFLAG_OFF"
+                $b.Add_MouseEnter({ $this.Tag = "CRTFLAG_ON"; $this.Invalidate() })
+                $b.Add_MouseLeave({ $this.Tag = "CRTFLAG_OFF"; $this.Invalidate() })
+                $b.Add_Paint({
+                    param($s, $e)
+                    if ([string]$s.Tag -eq "CRTFLAG_ON") {
+                        $br = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml("#FFBF00"))
+                        $w = $s.ClientSize.Width
+                        $pts = [System.Drawing.Point[]]@(
+                            (New-Object System.Drawing.Point(($w - 12), 1)),
+                            (New-Object System.Drawing.Point(($w - 1), 1)),
+                            (New-Object System.Drawing.Point(($w - 1), 12))
+                        )
+                        $e.Graphics.FillPolygon($br, $pts)
+                        $br.Dispose()
+                    }
+                })
+            }
             $b.AutoSize = $false
             $wThis = if ($compactBtns -contains $b) { $compW } else { $w = $btnW + $(if ($stdIdx -lt $remW) { 1 } else { 0 }); $stdIdx++; $w }
             $b.Size = New-Object System.Drawing.Size($wThis, 26)
