@@ -2540,8 +2540,7 @@ function Show-CrtCommander {
         $pane.Items = $entries.ToArray()
         $pane.List.BeginUpdate(); $pane.List.Items.Clear()
         foreach ($it in $pane.Items) {
-            $dName = if ($it.Name.Length -gt 31) { $it.Name.Substring(0, 28) + "..." } else { $it.Name }
-            $null = $pane.List.Items.Add((" {0,-32} {1,9}  {2}" -f $dName, $it.SizeStr, $it.DateStr))
+            $cw = [Math]::Max(56, [int][Math]::Floor(($pane.List.ClientSize.Width - 10) / 8.0)); $nameW = [Math]::Max(24, $cw - 31); $dName = if ($it.Name.Length -gt ($nameW - 1)) { $it.Name.Substring(0, ($nameW - 4)) + "..." } else { $it.Name }; $fmt = " {0,-" + $nameW + "} {1,12}  {2}"; $null = $pane.List.Items.Add(($fmt -f $dName, $it.SizeStr, $it.DateStr))
         }
         $pane.List.EndUpdate()
         if ($pane.List.Items.Count -gt 0) { $pane.List.SelectedIndex = 0 }
