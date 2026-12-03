@@ -2363,7 +2363,7 @@ function Draw-CrtRetroClockFace {
         $g.FillEllipse($bHi, ($cx - 6), ($cy - 6), 12, 12); $pHr.Dispose(); $pMn.Dispose(); $pSc.Dispose()
     } elseif ($Mode -eq 1) {
         $segMap = @{ '0'=0x3F;'1'=0x06;'2'=0x5B;'3'=0x4F;'4'=0x66;'5'=0x6D;'6'=0x7D;'7'=0x07;'8'=0x7F;'9'=0x6F }
-        $txt = $Item.Time; $dw = [Math]::Max(34, [int](($rc.Width - 110) / 8)); $dh = if ($PureMode) { [int]($rc.Height * 0.82) } else { [Math]::Min([int]($rc.Height * 0.52), [int]($dw * 1.8)) }; $th = [Math]::Max(5, [int]($dw * 0.16))
+        $txt = $Item.Time; $dw = [Math]::Max(34, [int](($rc.Width - 110) / 8)); $dh = if ($PureMode) { [int]($rc.Height * 0.88) } else { [Math]::Min([int]($rc.Height * 0.52), [int]($dw * 1.8)) }; $th = [Math]::Max(5, [int]($dw * 0.16))
         $sx0 = $cx - [int](($dw * 8 + 14) / 2); $sy0 = $cy - [int]($dh / 2)
         for ($i = 0; $i -lt 8; $i++) {
             $ch = $txt[$i]; $bx = $sx0 + $i * ($dw + 2)
@@ -2377,7 +2377,7 @@ function Draw-CrtRetroClockFace {
         }
     } else {
         $fnt5x7 = @{ '0'=@("01110","10001","10011","10101","11001","10001","01110"); '1'=@("00100","01100","00100","00100","00100","00100","01110"); '2'=@("01110","10001","00001","00110","01000","10000","11111"); '3'=@("11111","00010","00100","00110","00001","10001","01110"); '4'=@("00010","00110","01010","10010","11111","00010","00010"); '5'=@("11111","10000","11110","00001","00001","10001","01110"); '6'=@("00110","01000","10000","11110","10001","10001","01110"); '7'=@("11111","00001","00010","00100","01000","01000","01000"); '8'=@("01110","10001","10001","01110","10001","10001","01110"); '9'=@("01110","10001","10001","01111","00001","00010","01100"); ':'=@("00000","00100","00100","00000","00100","00100","00000") }
-        $txt = $Item.Time; $step = [Math]::Max(6, [int](($rc.Width - 60) / 48)); $dot = [Math]::Max(4, $step - 2)
+        $txt = $Item.Time; $step = if ($PureMode) { [Math]::Max(5, [Math]::Min([int](($rc.Width - 24) / 47), [int](($rc.Height - 10) / 7))) } else { [Math]::Max(6, [int](($rc.Width - 60) / 48)) }; $dot = [Math]::Max(4, $step - 2)
         $sx0 = $cx - [int]((47 * $step) / 2); $sy0 = $cy - [int]((7 * $step) / 2)
         for ($ci = 0; $ci -lt 8; $ci++) {
             $gly = $fnt5x7[[string]$txt[$ci]]; $ox = $sx0 + ($ci * 6 * $step)
@@ -2390,7 +2390,7 @@ $global:CrtActiveClockIdx = 0
 function Show-CrtPureClockWidget {
     param([int]$InitialDialMode = 0)
     $amber = [System.Drawing.ColorTranslator]::FromHtml("#D98A00"); $gray = [System.Drawing.ColorTranslator]::FromHtml("#8B949E"); $bgDark = [System.Drawing.ColorTranslator]::FromHtml("#0D1117")
-    $wSizes = @(@(320, 260), @(420, 340), @(540, 440), @(680, 560)); $wSt = @{ SizeIdx = 1; Dimmed = $false; DialMode = $InitialDialMode }
+    $wSqSizes = @(@(280, 280), @(360, 360), @(460, 460), @(580, 580)); $wRectSizes = @(@(360, 145), @(460, 175), @(580, 215), @(720, 260)); $wSt = @{ SizeIdx = 1; Dimmed = $false; DialMode = $InitialDialMode }
     $wf = New-Object System.Windows.Forms.Form; $wf.FormBorderStyle = "None"; $wf.Size = New-Object System.Drawing.Size(340, 340); $wf.StartPosition = "CenterScreen"; $wf.BackColor = $bgDark; $wf.KeyPreview = $true; $wf.ShowInTaskbar = $false
     $wf.GetType().GetProperty("DoubleBuffered", [System.Reflection.BindingFlags]"Instance,NonPublic,FlattenHierarchy").SetValue($wf, $true, $null)
     $lblEsc = New-Object System.Windows.Forms.Label; $lblEsc.Text = if ($global:CrtLang -eq "EN") { "[Esc - EXIT]" } else { "[Esc - KILÉPÉS]" }; $lblEsc.Location = New-Object System.Drawing.Point(17, 2); $lblEsc.Size = New-Object System.Drawing.Size(123, 18); $lblEsc.TextAlign = "MiddleCenter"; $lblEsc.Font = New-Object System.Drawing.Font("Consolas", 9.5, [System.Drawing.FontStyle]::Bold); $lblEsc.BackColor = $bgDark; $lblEsc.ForeColor = $amber; $lblEsc.Cursor = "Hand"
@@ -2398,8 +2398,8 @@ function Show-CrtPureClockWidget {
     $face = New-Object System.Windows.Forms.PictureBox; $face.Location = New-Object System.Drawing.Point(16, 26); $face.Size = New-Object System.Drawing.Size(308, 294); $face.BackColor = $bgDark; $face.Cursor = "SizeAll"; $wf.Controls.Add($face)
     Enable-CrtWindowDrag -TargetForm $wf -Handles @($face, $wf)
     $face.Add_Paint({ param($s, $e); $allZ = @(Get-CrtWorldClocks); if ($allZ.Count -gt 0) { $ix = [Math]::Max(0, [Math]::Min($allZ.Count - 1, $global:CrtActiveClockIdx)); Draw-CrtRetroClockFace -g $e.Graphics -rc (New-Object System.Drawing.Rectangle(0, 0, $s.Width, $s.Height)) -Mode $wSt.DialMode -Item $allZ[$ix] -Dimmed $wSt.Dimmed -PureMode $true } }.GetNewClosure())
-    $applyWLayout = { $nw = $wSizes[$wSt.SizeIdx][0]; $nh = $wSizes[$wSt.SizeIdx][1]; $wf.MinimumSize = New-Object System.Drawing.Size($nw, $nh); $wf.MaximumSize = New-Object System.Drawing.Size($nw, $nh); $wf.Size = New-Object System.Drawing.Size($nw, $nh); $wf.ClientSize = New-Object System.Drawing.Size($nw, $nh); $face.Size = New-Object System.Drawing.Size(($nw - 32), ($nh - 46)); $wf.Invalidate(); $face.Invalidate() }.GetNewClosure()
-    $wf.Add_KeyDown({ param($s, $e); if ($e.Control -and ($e.KeyCode -in @("Add","Oemplus"))) { if ($wSt.SizeIdx -lt 3) { $wSt.SizeIdx++; & $applyWLayout }; $e.Handled = $true } elseif ($e.Control -and ($e.KeyCode -in @("Subtract","OemMinus"))) { if ($wSt.SizeIdx -gt 0) { $wSt.SizeIdx--; & $applyWLayout }; $e.Handled = $true } elseif ($e.KeyCode -eq "Tab") { $wSt.DialMode = ($wSt.DialMode + 1) % 3; $face.Invalidate(); $e.Handled = $true } elseif ($e.KeyCode -eq "Escape") { $wf.Close(); $e.Handled = $true } }.GetNewClosure())
+    $applyWLayout = { $curArr = if ($wSt.DialMode -eq 0) { $wSqSizes } else { $wRectSizes }; $nw = $curArr[$wSt.SizeIdx][0]; $nh = $curArr[$wSt.SizeIdx][1]; $wf.MinimumSize = New-Object System.Drawing.Size($nw, $nh); $wf.MaximumSize = New-Object System.Drawing.Size($nw, $nh); $wf.Size = New-Object System.Drawing.Size($nw, $nh); $wf.ClientSize = New-Object System.Drawing.Size($nw, $nh); $face.Size = New-Object System.Drawing.Size(($nw - 32), ($nh - 46)); $wf.Invalidate(); $face.Invalidate() }.GetNewClosure()
+    $wf.Add_KeyDown({ param($s, $e); if ($e.Control -and ($e.KeyCode -in @("Add","Oemplus"))) { if ($wSt.SizeIdx -lt 3) { $wSt.SizeIdx++; & $applyWLayout }; $e.Handled = $true } elseif ($e.Control -and ($e.KeyCode -in @("Subtract","OemMinus"))) { if ($wSt.SizeIdx -gt 0) { $wSt.SizeIdx--; & $applyWLayout }; $e.Handled = $true } elseif ($e.KeyCode -eq "Tab") { $wSt.DialMode = ($wSt.DialMode + 1) % 3; & $applyWLayout; $e.Handled = $true } elseif ($e.KeyCode -eq "Escape") { $wf.Close(); $e.Handled = $true } }.GetNewClosure())
     $wf.Add_Deactivate({ $wSt.Dimmed = $true; $lblEsc.ForeColor = $gray; $wf.Invalidate(); $face.Invalidate() }.GetNewClosure()); $wf.Add_Activated({ $wSt.Dimmed = $false; $lblEsc.ForeColor = $amber; $wf.Invalidate(); $face.Invalidate() }.GetNewClosure())
     $syncW = Enable-CrtChrome -TargetForm $wf -ScrollCtrl $face -OnZoomOut { if ($wSt.SizeIdx -gt 0) { $wSt.SizeIdx--; & $applyWLayout } }.GetNewClosure() -OnZoomIn { if ($wSt.SizeIdx -lt 3) { $wSt.SizeIdx++; & $applyWLayout } }.GetNewClosure() -GetDimmed { $wSt.Dimmed }
     $wTmr = New-Object System.Windows.Forms.Timer; $wTmr.Interval = 1000; $wTmr.Add_Tick({ $face.Invalidate() }.GetNewClosure())
