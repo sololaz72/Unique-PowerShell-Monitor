@@ -181,12 +181,12 @@ $script:LayoutCmdBar = {
         if ($cnt -lt 2) { return }
         $rightBtnPanel.SuspendLayout()
         $rightBtnPanel.Controls.Clear()
-        $langW = 44; $stdCnt = $cnt - 1; $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps - $langW) / $stdCnt))
-        $remW = ($availW - $totalGaps - $langW) - ($btnW * $stdCnt)
+        $compactBtns = @($btnFontMinus, $btnFontInfo, $btnFontPlus, $btnFontBold, $btnLang) | Where-Object { $ordered.Contains($_) }; $compW = 44; $compTotal = $compactBtns.Count * $compW; $stdCnt = $cnt - $compactBtns.Count; $btnW = [Math]::Max(42, [Math]::Floor(($availW - $totalGaps - $compTotal) / $stdCnt))
+        $remW = ($availW - $totalGaps - $compTotal) - ($btnW * $stdCnt); $stdIdx = 0
         for ($i = 0; $i -lt $cnt; $i++) {
             $b = $ordered[$i]
             $b.AutoSize = $false
-            $wThis = if ($b -eq $btnLang) { $langW } else { $btnW + $(if ($i -lt $remW) { 1 } else { 0 }) }
+            $wThis = if ($compactBtns -contains $b) { $compW } else { $w = $btnW + $(if ($stdIdx -lt $remW) { 1 } else { 0 }); $stdIdx++; $w }
             $b.Size = New-Object System.Drawing.Size($wThis, 26)
             $b.TextAlign = "MiddleCenter"
             $b.Margin = New-Object System.Windows.Forms.Padding(0, 0, $gapAfter[$i], 0)
