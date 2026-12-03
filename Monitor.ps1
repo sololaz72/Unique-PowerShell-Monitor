@@ -192,7 +192,7 @@ $script:LayoutCmdBar = {
                 $b.Add_Paint({
                     param($s, $e)
                     if ([string]$s.Tag -eq "CRTFLAG_ON") {
-                        $br = New-Object System.Drawing.SolidBrush([System.Drawing.ColorTranslator]::FromHtml("#FFBF00"))
+                        $br = New-Object System.Drawing.SolidBrush($s.ForeColor)
                         $w = $s.ClientSize.Width
                         $pts = [System.Drawing.Point[]]@(
                             (New-Object System.Drawing.Point(($w - 12), 1)),
