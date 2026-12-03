@@ -58,3 +58,6 @@ A custom, amber-on-dark (`#D98A00` / `#0D1117`) **CRT-styled, multi-tabbed Power
 ## Magyar összefoglaló (`HU`)
 
 Egyedi, borostyánsárga (`#D98A00`) és mély éjsötét (`#0D1117`) **CRT stílusú, többfüles PowerShell terminál-munkakörnyezet és segédprogram-ökoszisztéma** Windows rendszerre, **élő kétnyelvű (`EN / HU`) felülettel**, 100%-ban relatív (`$ScriptDir`) hordozhatósággal és 23 beépített CRT modullal (`WIN`, `MC`, `CLIP`, `BM`, `SNIP`, `WATCH`, `SYS`, `PROC`, `NET`, `LOGS`, `HELP`, `CALC`). A felső sáv jobb szélén található **`EN` / `HU`** gombbal vagy a **`lang`** paranccsal bármikor azonnal váltható a kezelőfelület nyelve.
+### SMTP Mail Setup (MAIL / Ctrl + Alt + E)
+- Click **SMTP Setup** (SMTP Beállít) inside the **Monitor SMTP Mail CRT** window to configure your SMTP server (://gmail.com, Port 587), email address, and **16-character App Password** (saved locally in mail_cfg.json, excluded from Git via .gitignore).
+- Supports file attachments (**Attach File**) and formats outgoing emails in classic **Courier New mechanical typewriter typography**.
